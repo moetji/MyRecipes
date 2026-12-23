@@ -1,0 +1,574 @@
+
+/* ==============================
+   GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #FFF8EF;
+    color: #4E342E;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+================================= */
+
+.site-header {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    background: #FFF8EF;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 2px 12px rgba(78, 52, 46, 0.08);
+}
+
+.logo {
+    color: #4E342E;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navigation a {
+    color: #4E342E;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: #C62828;
+}
+
+
+/* ==============================
+   HERO SECTION
+================================= */
+
+.about-hero {
+    min-height: 470px;
+
+    background:
+        url("../images/header/2.png")
+        center/cover no-repeat;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 18, 14, 0.62);
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    color: white;
+}
+
+.eyebrow {
+    color: #FFD8B0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.about-hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.about-hero-content > p:not(.eyebrow) {
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #F8EDE4;
+}
+
+.hero-button,
+.closing-button {
+    display: inline-block;
+    background: #C62828;
+    color: white;
+
+    padding: 13px 28px;
+    border-radius: 5px;
+
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.hero-button:hover,
+.closing-button:hover {
+    background: #9E1F1F;
+    transform: translateY(-3px);
+}
+
+
+/* ==============================
+   SECTION COMMON STYLING
+================================= */
+
+.section-eyebrow {
+    color: #C62828;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.story-section,
+.special-section {
+    padding: 90px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 65px;
+}
+
+.story-image,
+.special-image {
+    flex: 1;
+    min-width: 0;
+}
+
+.story-image img,
+.special-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 12px;
+
+    box-shadow: 0 12px 30px rgba(78, 52, 46, 0.12);
+}
+
+.story-content,
+.special-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.story-content h2,
+.special-content h2,
+.mission-heading h2,
+.categories-heading h2 {
+    font-size: 35px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.story-content p:not(.section-eyebrow),
+.special-content p:not(.section-eyebrow) {
+    font-size: 15px;
+    color: #70584E;
+    margin-bottom: 17px;
+}
+
+
+/* ==============================
+   MISSION AND VISION
+================================= */
+
+.mission-section {
+    background: #F5E9DA;
+    padding: 85px 8%;
+}
+
+.mission-heading,
+.categories-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.mission-heading > p:last-child,
+.categories-heading > p:last-child {
+    color: #70584E;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.mission-card {
+    background: #FFF8EF;
+    padding: 40px 35px;
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(78, 52, 46, 0.06);
+
+    transition: transform 0.3s;
+}
+
+.mission-card:hover {
+    transform: translateY(-6px);
+}
+
+.mission-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+
+    background: #F5E9DA;
+    color: #C62828;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+    font-size: 27px;
+}
+
+.mission-card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.mission-card p {
+    color: #70584E;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   WHAT MAKES US SPECIAL
+================================= */
+
+.special-section {
+    background: #FFF8EF;
+}
+
+.special-content ul {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.special-content li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-bottom: 17px;
+    color: #70584E;
+    font-size: 15px;
+}
+
+.special-content li span {
+    color: #C62828;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   RECIPE CATEGORIES
+================================= */
+
+.about-categories {
+    padding: 85px 7%;
+    background: #F5E9DA;
+}
+
+.about-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.about-category-card {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 12px;
+    display: block;
+    color: white;
+    box-shadow: 0 8px 20px rgba(78, 52, 46, 0.12);
+}
+
+.about-category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.about-category-card:hover img {
+    transform: scale(1.08);
+}
+
+.category-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        to top,
+        rgba(30, 18, 14, 0.85),
+        rgba(30, 18, 14, 0.05)
+    );
+
+    transition: background 0.3s;
+}
+
+.about-category-card:hover .category-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(130, 30, 20, 0.9),
+        rgba(30, 18, 14, 0.1)
+    );
+}
+
+.category-overlay h3 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.category-overlay p {
+    font-size: 13px;
+    color: #FFF3E8;
+}
+
+
+/* ==============================
+   CLOSING SECTION
+================================= */
+
+.closing-section {
+    text-align: center;
+    padding: 85px 8%;
+    background: #FFF8EF;
+}
+
+.closing-section h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.closing-section > p:not(.section-eyebrow) {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    color: #70584E;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+.site-footer {
+    background: #4E342E;
+    color: #FFF8EF;
+
+    text-align: center;
+    padding: 45px 20px 20px;
+}
+
+.site-footer h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.site-footer > p {
+    color: #E6D6CA;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #FFF8EF;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #FFB8A8;
+}
+
+.site-footer .copyright {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 18px;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+    .story-section,
+    .special-section {
+        gap: 35px;
+        padding: 65px 6%;
+    }
+
+    .story-image img,
+    .special-image img {
+        height: 320px;
+    }
+
+    .about-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navigation {
+        gap: 22px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .about-hero {
+        min-height: 420px;
+    }
+
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .about-hero-content > p:not(.eyebrow) {
+        font-size: 14px;
+    }
+
+    .story-section,
+    .special-section {
+        flex-direction: column;
+        padding: 55px 6%;
+        gap: 30px;
+    }
+
+    .story-image,
+    .special-image,
+    .story-content,
+    .special-content {
+        width: 100%;
+    }
+
+    .story-image img,
+    .special-image img {
+        height: 260px;
+    }
+
+    .story-content h2,
+    .special-content h2,
+    .mission-heading h2,
+    .categories-heading h2 {
+        font-size: 29px;
+    }
+
+    .mission-section,
+    .about-categories {
+        padding: 60px 6%;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-card {
+        padding: 30px 22px;
+    }
+
+    .about-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-category-card {
+        height: 230px;
+    }
+
+    .closing-section {
+        padding: 60px 6%;
+    }
+
+    .closing-section h2 {
+        font-size: 29px;
+    }
+
+    .footer-links {
+        gap: 20px;
+    }
+
+}

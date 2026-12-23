@@ -1,8 +1,12 @@
+
 package com.recipe.myrecipe.entity;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "recipe")
@@ -43,6 +47,15 @@ public class Recipe {
     @ManyToOne
     @JoinColumn(name = "a_id")
     private Admin admin;
+
+    // A recipe can have many ingredients
+    @OneToMany(
+            mappedBy = "recipe",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    @JsonManagedReference("recipe-ingredients")
+    private List<RecipeIngredient> recipeIngredients = new ArrayList<>();
 
     public Recipe() {
     }
@@ -133,5 +146,13 @@ public class Recipe {
 
     public void setAdmin(Admin admin) {
         this.admin = admin;
+    }
+
+    public List<RecipeIngredient> getRecipeIngredients() {
+        return recipeIngredients;
+    }
+
+    public void setRecipeIngredients(List<RecipeIngredient> recipeIngredients) {
+        this.recipeIngredients = recipeIngredients;
     }
 }

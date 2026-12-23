@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Recipe Kitchen | Admin Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #FFF8EF;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 40px 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(78, 52, 46, 0.15);
+        }
+
+        /* LOGO */
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h1 {
+            color: #4E342E;
+            font-size: 27px;
+        }
+
+        .logo p {
+            color: #888;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .logo .icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        /* LOGIN FORM */
+
+        .form h2 {
+            color: #4E342E;
+            margin-bottom: 8px;
+            font-size: 23px;
+        }
+
+        .form .description {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #4E342E;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #C62828;
+            box-shadow: 0 0 5px rgba(198, 40, 40, 0.15);
+        }
+
+        /* PASSWORD */
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-container input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #C62828;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* LOGIN BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #C62828;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #4E342E;
+        }
+
+        .submit-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            display: none;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .error {
+            display: block;
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .success {
+            display: block;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        /* FOOTER */
+
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #4E342E;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-home:hover {
+            color: #C62828;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #eee;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <div class="icon">🍲</div>
+
+            <h1>My Recipe Kitchen</h1>
+
+            <p>Administrator Portal</p>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="form">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="description">
+                Login to access your administrator dashboard
+                and manage your recipes.
+            </p>
+
+
+            <!-- MESSAGE -->
+            <div id="message" class="message"></div>
+
+
+            <!-- EMAIL -->
+            <div class="form-group">
+
+                <label for="loginEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email address"
+                    required
+                    autocomplete="username">
+
+            </div>
+
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <label for="loginPassword">Password</label>
+
+                <div class="password-container">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password">
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword()">
+
+                        Show
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+            <button type="submit" class="submit-btn" id="loginButton">
+
+                Login to Dashboard
+
+            </button>
+
+
+            <hr class="divider">
+
+
+            <div class="form-footer">
+
+                Authorized administrators only.
+
+            </div>
+
+        </form>
+
+
+        <!-- BACK TO HOME -->
+        <a href="index.html" class="back-home">
+
+            ← Back to Home
+
+        </a>
+
+    </div>
+
+
+    <script>
+
+        // SHOW AND HIDE PASSWORD
+
+        function togglePassword() {
+
+            const password = document.getElementById("loginPassword");
+
+            const button = document.querySelector(".show-password");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                button.textContent = "Hide";
+
+            } else {
+
+                password.type = "password";
+
+                button.textContent = "Show";
+
+            }
+
+        }
+
+
+        // DISPLAY MESSAGE
+
+        function showMessage(message, type) {
+
+            const messageBox = document.getElementById("message");
+
+            messageBox.textContent = message;
+
+            messageBox.className = "message " + type;
+
+        }
+
+
+        // ADMIN LOGIN
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", async function(e) {
+
+                e.preventDefault();
+
+                const email = document.getElementById("loginEmail").value.trim();
+
+                const password = document.getElementById("loginPassword").value;
+
+                const loginButton = document.getElementById("loginButton");
+
+                // Prevent multiple submissions
+
+                loginButton.disabled = true;
+
+                loginButton.textContent = "Logging in...";
+
+
+                try {
+
+                    const response = await fetch(
+                        "http://localhost:8080/api/admin/login",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                email: email,
+                                password: password
+                            })
+                        }
+                    );
+
+
+                    const data = await response.json();
+
+
+                    if (!response.ok) {
+
+                        showMessage(
+                            data.message || "Invalid email or password.",
+                            "error"
+                        );
+
+                        return;
+
+                    }
+
+
+                    if (!data.token) {
+
+                        showMessage(
+                            "Login response did not contain an authentication token.",
+                            "error"
+                        );
+
+                        return;
+
+                    }
+
+
+                    // SAVE AUTHENTICATION TOKEN
+
+                    sessionStorage.setItem("adminToken", data.token);
+
+
+                    // SAVE ADMIN INFORMATION
+
+                    sessionStorage.setItem(
+                        "adminEmail",
+                        data.email || email
+                    );
+
+
+                    showMessage(
+                        "Login successful! Redirecting...",
+                        "success"
+                    );
+
+
+                    // REDIRECT TO ADMIN DASHBOARD
+
+                    window.location.href = "admin-dashboard.html";
+
+
+                } catch (error) {
+
+                    console.error("Admin login error:", error);
+
+                    showMessage(
+                        "Unable to connect to the server. Please try again.",
+                        "error"
+                    );
+
+                } finally {
+
+                    loginButton.disabled = false;
+
+                    loginButton.textContent = "Login to Dashboard";
+
+                }
+
+            });
+          
+
+    </script>
+
+</body>
+
+</html>
