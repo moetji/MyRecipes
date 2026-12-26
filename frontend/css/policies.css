@@ -1,0 +1,279 @@
+
+/* =====================================
+   GENERAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #FFF8EF;
+    color: #4E342E;
+    line-height: 1.7;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.site-header {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #4E342E;
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.site-header nav a {
+    text-decoration: none;
+    color: #4E342E;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.site-header nav a:hover {
+    color: #C62828;
+}
+
+/* =====================================
+   POLICY CONTAINER
+===================================== */
+
+.policy-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 55px auto;
+}
+
+/* =====================================
+   POLICY HEADING
+===================================== */
+
+.policy-heading {
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 45px 20px;
+    background: #F3E5D5;
+    border-radius: 12px;
+}
+
+.policy-heading h1 {
+    font-size: 36px;
+    color: #4E342E;
+    margin-bottom: 12px;
+}
+
+.policy-heading p {
+    font-size: 16px;
+    color: #795548;
+    margin-bottom: 12px;
+}
+
+.policy-heading span {
+    font-size: 13px;
+    color: #795548;
+}
+
+/* =====================================
+   POLICY CONTENT
+===================================== */
+
+.policy-content {
+    background: #FFFFFF;
+    padding: 45px 50px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.policy-content p {
+    font-size: 15px;
+    color: #5D4037;
+    margin-bottom: 18px;
+}
+
+.policy-content h2 {
+    font-size: 21px;
+    color: #4E342E;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #F3E5D5;
+}
+
+.policy-content h3 {
+    font-size: 17px;
+    color: #C62828;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.policy-content ul {
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+.policy-content li {
+    font-size: 15px;
+    color: #5D4037;
+    margin-bottom: 9px;
+}
+
+.policy-content a {
+    color: #C62828;
+    text-decoration: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.policy-content a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.site-footer {
+    background: #4E342E;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+}
+
+.site-footer p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-links a {
+    color: #FFF8EF;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #FFCC80;
+}
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .site-header nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .policy-container {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .policy-heading {
+        padding: 35px 15px;
+    }
+
+    .policy-heading h1 {
+        font-size: 29px;
+    }
+
+    .policy-content {
+        padding: 30px 25px;
+    }
+
+    .policy-content h2 {
+        font-size: 19px;
+    }
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .site-header nav {
+        gap: 14px;
+    }
+
+    .site-header nav a {
+        font-size: 13px;
+    }
+
+    .policy-container {
+        width: 95%;
+    }
+
+    .policy-heading h1 {
+        font-size: 25px;
+    }
+
+    .policy-heading p {
+        font-size: 14px;
+    }
+
+    .policy-content {
+        padding: 25px 18px;
+    }
+
+    .policy-content p,
+    .policy-content li {
+        font-size: 14px;
+    }
+
+    .policy-content h2 {
+        font-size: 18px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
