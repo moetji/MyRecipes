@@ -14,7 +14,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/ingredients")
-@CrossOrigin(origins = "http://localhost:5500")
+@CrossOrigin(origins = {
+        "http://localhost:5500",
+        "https://myrecipes-k6a5.onrender.com"
+})
 public class IngredientController {
 
     private final IngredientService ingredientService;

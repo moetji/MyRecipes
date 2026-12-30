@@ -40,7 +40,8 @@ public class SecurityConfig {
         // Allow local frontend servers
         config.setAllowedOriginPatterns(List.of(
                 "http://localhost:*",
-                "http://127.0.0.1:*"
+                "http://127.0.0.1:*",
+                "https://myrecipes-k6a5.onrender.com"
         ));
 
         // Allow required HTTP methods
