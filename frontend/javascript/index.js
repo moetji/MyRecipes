@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
             const response = await fetch(
-                "http://localhost:8080/api/categories"
+                "https://myrecipesb.onrender.com/api/categories"
             );
 
             if (!response.ok) {
@@ -184,7 +184,7 @@ async function loadRecipes() {
     if (!grid) return;
 
     try {
-        const response = await fetch("http://localhost:8080/api/recipes");
+                const response = await fetch("https://myrecipesb.onrender.com/api/recipes");
 
         if (!response.ok) {
             throw new Error("HTTP error: " + response.status);
@@ -205,7 +205,7 @@ async function loadRecipes() {
 
             const image = document.createElement("img");
             image.src = recipe.image
-                ? "http://localhost:8080/" + recipe.image.replace(/^\/+/, "")
+                ? "https://myrecipesb.onrender.com/" + recipe.image.replace(/^\/+/, "")
                 : "../images/header/main.png";
             image.alt = recipe.name || "Recipe";
             image.onerror = function () {

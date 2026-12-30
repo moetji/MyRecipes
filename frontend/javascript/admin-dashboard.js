@@ -1,7 +1,7 @@
 "use strict";
 
 // API URLs
-const API_BASE_URL = "http://localhost:8080";
+const API_BASE_URL = "https://myrecipesb.onrender.com";
 const RECIPES_API_URL = API_BASE_URL + "/api/recipes";
 const CATEGORIES_API_URL = API_BASE_URL + "/api/categories";
 const INGREDIENTS_API_URL = `${API_BASE_URL}/api/ingredients`;

@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:8080";
+const API_BASE_URL = "https://myrecipesb.onrender.com";
 const DESSERTS_CATEGORY_ID = 3;
 
 const recipeContainer = document.getElementById("recipeContainer");
