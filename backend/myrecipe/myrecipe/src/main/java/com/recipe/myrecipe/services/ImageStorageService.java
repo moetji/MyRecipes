@@ -1,33 +1,42 @@
 
 package com.recipe.myrecipe.services;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
+
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
 public class ImageStorageService {
 
-    private final Path imageDirectory =
-            Paths.get("images").toAbsolutePath().normalize();
+    private final Cloudinary cloudinary;
+
+    public ImageStorageService(Cloudinary cloudinary) {
+        this.cloudinary = cloudinary;
+    }
 
     public String store(MultipartFile file) throws IOException {
 
         if (file == null || file.isEmpty()) {
-            throw new IllegalArgumentException("Please select an image.");
+            throw new IllegalArgumentException(
+                    "Please select an image."
+            );
         }
 
         String contentType = file.getContentType();
 
-        if (contentType == null || !contentType.startsWith("image/")) {
-            throw new IllegalArgumentException("Only image files are allowed.");
+        if (contentType == null ||
+                !contentType.startsWith("image/")) {
+
+            throw new IllegalArgumentException(
+                    "Only image files are allowed."
+            );
         }
 
         String originalName = file.getOriginalFilename();
@@ -46,40 +55,93 @@ public class ImageStorageService {
             );
         }
 
-        Files.createDirectories(imageDirectory);
+        String publicId = "my-recipe-kitchen/" + UUID.randomUUID();
 
-        String imageName = UUID.randomUUID() + extension;
-
-        Path destination = imageDirectory.resolve(imageName).normalize();
-
-        if (!destination.startsWith(imageDirectory)) {
-            throw new IOException("Invalid image path.");
-        }
-
-        Files.copy(
-                file.getInputStream(),
-                destination,
-                StandardCopyOption.REPLACE_EXISTING
+        Map<?, ?> result = cloudinary.uploader().upload(
+                file.getBytes(),
+                ObjectUtils.asMap(
+                        "public_id", publicId,
+                        "resource_type", "image",
+                        "folder", "my-recipe-kitchen",
+                        "overwrite", false
+                )
         );
 
-        return imageName;
+        Object secureUrl = result.get("secure_url");
+
+        if (secureUrl == null) {
+            throw new IOException(
+                    "Cloudinary did not return an image URL."
+            );
+        }
+
+        return secureUrl.toString();
     }
 
-    public void delete(String imageName) {
+    public void delete(String imageUrl) {
 
-        if (imageName == null || imageName.isBlank()) {
+        if (imageUrl == null || imageUrl.isBlank()) {
             return;
         }
 
         try {
-            Path file = imageDirectory.resolve(imageName).normalize();
+            String publicId = extractPublicId(imageUrl);
 
-            if (file.startsWith(imageDirectory)) {
-                Files.deleteIfExists(file);
+            if (publicId != null) {
+                cloudinary.uploader().destroy(
+                        publicId,
+                        ObjectUtils.asMap(
+                                "resource_type", "image",
+                                "invalidate", true
+                        )
+                );
             }
 
-        } catch (IOException e) {
-            System.err.println("Could not delete image: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println(
+                    "Could not delete Cloudinary image: "
+                            + e.getMessage()
+            );
+        }
+    }
+
+    private String extractPublicId(String imageUrl) {
+
+        try {
+            java.net.URI uri = java.net.URI.create(imageUrl);
+
+            String path = uri.getPath();
+
+            String marker = "/upload/";
+
+            int uploadIndex = path.indexOf(marker);
+
+            if (uploadIndex == -1) {
+                return null;
+            }
+
+            String publicId = path.substring(
+                    uploadIndex + marker.length()
+            );
+
+            // Remove version prefix, e.g. v1234567890/
+            if (publicId.matches("^v\\d+/.*")) {
+                publicId = publicId.substring(
+                        publicId.indexOf("/") + 1
+                );
+            }
+
+            // Remove file extension
+            int extensionIndex = publicId.lastIndexOf(".");
+
+            if (extensionIndex != -1) {
+                publicId = publicId.substring(0, extensionIndex);
+            }
+
+            return publicId;
+
+        } catch (Exception e) {
+            return null;
         }
     }
 }
